@@ -41,9 +41,6 @@ class State:
 
   def __setitem__(self, key: str, value: Any):
     """Sets the value of the state dict for the given key."""
-    # TODO: make new change only store in delta, so that self._value is only
-    #   updated at the storage commit time.
-    self._value[key] = value
     self._delta[key] = value
 
   def __contains__(self, key: str) -> bool:
@@ -70,7 +67,6 @@ class State:
 
   def update(self, delta: dict[str, Any]):
     """Updates the state dict with the given delta."""
-    self._value.update(delta)
     self._delta.update(delta)
 
   def to_dict(self) -> dict[str, Any]:
