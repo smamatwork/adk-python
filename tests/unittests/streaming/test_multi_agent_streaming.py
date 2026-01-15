@@ -21,8 +21,8 @@ from google.adk.agents.llm_agent import Agent
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 import pytest
-from typing_extensions import override  # <-- FIX: Add this import
-from websockets import frames  # <-- FIX 1: Import the frames module
+from typing_extensions import override
+from websockets import frames
 from websockets.exceptions import ConnectionClosed
 
 from .. import testing_utils
@@ -33,7 +33,6 @@ def test_live_streaming_multi_agent_single_tool():
   # --- 1. Mock LLM Responses ---
 
   # Mock response for the root_agent to delegate the task to the roll_agent.
-  # FIX: Use from_function_call to represent delegation to a sub-agent.
   delegation_to_roll_agent = types.Part.from_function_call(
       name='transfer_to_agent', args={'agent_name': 'roll_agent'}
   )
@@ -126,7 +125,6 @@ def test_live_streaming_multi_agent_single_tool():
     if event.content and event.content.parts:
       for part in event.content.parts:
         if part.function_call:
-          # FIX: Check for the function call that represents delegation.
           if part.function_call.name == 'transfer_to_agent':
             delegation_found = True
             assert part.function_call.args == {'agent_name': 'roll_agent'}
@@ -160,13 +158,11 @@ def test_live_streaming_connection_error_on_connect():
     async def connect(self, llm_request: testing_utils.LlmRequest):
       """Override connect to simulate an immediate connection failure."""
 
-      # FIX 2: Create a proper `Close` frame object first.
       close_frame = frames.Close(
           1007,
           'gemini-live-2.5-flash-preview is not supported in the live api.',
       )
 
-      # FIX 3: Pass the frame object to the `rcvd` parameter of the exception.
       raise ConnectionClosed(rcvd=close_frame, sent=None)
 
       yield  # pragma: no cover
