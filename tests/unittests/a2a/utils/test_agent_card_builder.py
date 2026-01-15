@@ -532,13 +532,12 @@ class TestDescriptionBuildingFunctions:
     mock_agent = Mock(spec=LlmAgent)
     mock_agent.description = "Test agent"
     mock_agent.instruction = "You should help users."
-    mock_agent.global_instruction = "Your role is to assist."
 
     # Act
     result = _build_llm_agent_description_with_instructions(mock_agent)
 
     # Assert
-    assert result == "Test agent I should help users. my role is to assist."
+    assert result == "Test agent I should help users."
 
   def test_build_llm_agent_description_without_instructions(self):
     """Test _build_llm_agent_description_with_instructions without instructions."""
@@ -546,7 +545,6 @@ class TestDescriptionBuildingFunctions:
     mock_agent = Mock(spec=LlmAgent)
     mock_agent.description = "Test agent"
     mock_agent.instruction = None
-    mock_agent.global_instruction = None
 
     # Act
     result = _build_llm_agent_description_with_instructions(mock_agent)
@@ -560,7 +558,6 @@ class TestDescriptionBuildingFunctions:
     mock_agent = Mock(spec=LlmAgent)
     mock_agent.description = None
     mock_agent.instruction = "You should help users."
-    mock_agent.global_instruction = None
 
     # Act
     result = _build_llm_agent_description_with_instructions(mock_agent)
@@ -574,7 +571,6 @@ class TestDescriptionBuildingFunctions:
     mock_agent = Mock(spec=LlmAgent)
     mock_agent.description = None
     mock_agent.instruction = None
-    mock_agent.global_instruction = None
 
     # Act
     result = _build_llm_agent_description_with_instructions(mock_agent)

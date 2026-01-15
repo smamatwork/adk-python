@@ -124,50 +124,6 @@ async def test_async_canonical_instruction():
   assert bypass_state_injection
 
 
-async def test_canonical_global_instruction_str():
-  agent = LlmAgent(name='test_agent', global_instruction='global instruction')
-  ctx = await _create_readonly_context(agent)
-
-  canonical_instruction, bypass_state_injection = (
-      await agent.canonical_global_instruction(ctx)
-  )
-  assert canonical_instruction == 'global instruction'
-  assert not bypass_state_injection
-
-
-async def test_canonical_global_instruction():
-  def _global_instruction_provider(ctx: ReadonlyContext) -> str:
-    return f'global instruction: {ctx.state["state_var"]}'
-
-  agent = LlmAgent(
-      name='test_agent', global_instruction=_global_instruction_provider
-  )
-  ctx = await _create_readonly_context(
-      agent, state={'state_var': 'state_value'}
-  )
-
-  canonical_global_instruction, bypass_state_injection = (
-      await agent.canonical_global_instruction(ctx)
-  )
-  assert canonical_global_instruction == 'global instruction: state_value'
-  assert bypass_state_injection
-
-
-async def test_async_canonical_global_instruction():
-  async def _global_instruction_provider(ctx: ReadonlyContext) -> str:
-    return f'global instruction: {ctx.state["state_var"]}'
-
-  agent = LlmAgent(
-      name='test_agent', global_instruction=_global_instruction_provider
-  )
-  ctx = await _create_readonly_context(
-      agent, state={'state_var': 'state_value'}
-  )
-  canonical_global_instruction, bypass_state_injection = (
-      await agent.canonical_global_instruction(ctx)
-  )
-  assert canonical_global_instruction == 'global instruction: state_value'
-  assert bypass_state_injection
 
 
 def test_output_schema_with_sub_agents_will_not_throw():

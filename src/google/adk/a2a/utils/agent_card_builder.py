@@ -336,11 +336,6 @@ def _build_llm_agent_description_with_instructions(agent: LlmAgent) -> str:
     instruction = _replace_pronouns(agent.instruction)
     description_parts.append(instruction)
 
-  # Add global instruction (with pronoun replacement) - only for LlmAgent
-  if agent.global_instruction:
-    global_instruction = _replace_pronouns(agent.global_instruction)
-    description_parts.append(global_instruction)
-
   return (
       ' '.join(description_parts)
       if description_parts

@@ -198,7 +198,6 @@ def test_clone_with_complex_configuration():
       name="complex_agent",
       description="A complex agent with many settings",
       instruction="You are a specialized assistant.",
-      global_instruction="Always be helpful and accurate.",
       disallow_transfer_to_parent=True,
       disallow_transfer_to_peers=True,
       include_contents="none",
@@ -211,7 +210,6 @@ def test_clone_with_complex_configuration():
   assert cloned.name == "complex_clone"
   assert cloned.description == "A complex agent with many settings"
   assert cloned.instruction == "You are a specialized assistant."
-  assert cloned.global_instruction == "Always be helpful and accurate."
   assert cloned.disallow_transfer_to_parent is True
   assert cloned.disallow_transfer_to_peers is True
   assert cloned.include_contents == "none"
