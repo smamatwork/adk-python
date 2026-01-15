@@ -206,19 +206,6 @@ class LlmAgent(BaseAgent):
   comes first in the prompt, followed by dynamic content (instruction).
   """
 
-  global_instruction: Union[str, InstructionProvider] = ''
-  """Instructions for all the agents in the entire agent tree.
-
-  DEPRECATED: This field is deprecated and will be removed in a future version.
-  Use GlobalInstructionPlugin instead, which provides the same functionality
-  at the App level. See migration guide for details.
-
-  ONLY the global_instruction in root agent will take effect.
-
-  For example: use global_instruction to make all agents have a stable identity
-  or personality.
-  """
-
   static_instruction: Optional[types.ContentUnion] = None
   """Static instruction content sent literally as system instruction at the beginning.
 
@@ -532,39 +519,6 @@ class LlmAgent(BaseAgent):
         instruction = await instruction
       return instruction, True
 
-  async def canonical_global_instruction(
-      self, ctx: ReadonlyContext
-  ) -> tuple[str, bool]:
-    """The resolved self.instruction field to construct global instruction.
-
-    This method is only for use by Agent Development Kit.
-
-    Args:
-      ctx: The context to retrieve the session state.
-
-    Returns:
-      A tuple of (instruction, bypass_state_injection).
-      instruction: The resolved self.global_instruction field.
-      bypass_state_injection: Whether the instruction is based on
-      InstructionProvider.
-    """
-    # Issue deprecation warning if global_instruction is being used
-    if self.global_instruction:
-      warnings.warn(
-          'global_instruction field is deprecated and will be removed in a'
-          ' future version. Use GlobalInstructionPlugin instead for the same'
-          ' functionality at the App level. See migration guide for details.',
-          DeprecationWarning,
-          stacklevel=2,
-      )
-
-    if isinstance(self.global_instruction, str):
-      return self.global_instruction, False
-    else:
-      global_instruction = self.global_instruction(ctx)
-      if inspect.isawaitable(global_instruction):
-        global_instruction = await global_instruction
-      return global_instruction, True
 
   async def canonical_tools(
       self, ctx: ReadonlyContext = None

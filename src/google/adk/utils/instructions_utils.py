@@ -34,7 +34,7 @@ async def inject_session_state(
   """Populates values in the instruction template, e.g. state, artifact, etc.
 
   This method is intended to be used in InstructionProvider based instruction
-  and global_instruction which are called with readonly_context.
+  which are called with readonly_context.
 
   e.g.
   ```

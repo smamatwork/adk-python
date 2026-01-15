@@ -41,13 +41,6 @@ def echo_info(customer_id: str) -> str:
   return customer_id
 
 
-def build_global_instruction(invocation_context: InvocationContext) -> str:
-  return (
-      'This is the global agent instruction for invocation:'
-      f' {invocation_context.invocation_id}.'
-  )
-
-
 def build_sub_agent_instruction(invocation_context: InvocationContext) -> str:
   return 'This is the plain text sub agent instruction.'
 
@@ -107,7 +100,6 @@ root_agent = Agent(
     name='root_agent',
     description='The root agent.',
     flow='auto',
-    global_instruction=build_global_instruction,
     sub_agents=[
         context_variable_with_nl_planner_agent,
         context_variable_update_agent,

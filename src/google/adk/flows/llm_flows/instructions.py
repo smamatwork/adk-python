@@ -67,20 +67,6 @@ class _InstructionsLlmRequestProcessor(BaseLlmRequestProcessor):
 
     root_agent: BaseAgent = agent.root_agent
 
-    # Handle global instructions (DEPRECATED - use GlobalInstructionPlugin instead)
-    # TODO: Remove this code block when global_instruction field is removed
-    if isinstance(root_agent, LlmAgent) and root_agent.global_instruction:
-      raw_si, bypass_state_injection = (
-          await root_agent.canonical_global_instruction(
-              ReadonlyContext(invocation_context)
-          )
-      )
-      si = raw_si
-      if not bypass_state_injection:
-        si = await instructions_utils.inject_session_state(
-            raw_si, ReadonlyContext(invocation_context)
-        )
-      llm_request.append_instructions([si])
 
     # Handle static_instruction - add via append_instructions
     if agent.static_instruction:
