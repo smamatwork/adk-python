@@ -219,7 +219,6 @@ class TestMCPTool:
     self.mock_session_manager.create_session.assert_called_once_with(
         headers=None
     )
-    # Fix: call_tool uses 'arguments' parameter, not positional args
     self.mock_session.call_tool.assert_called_once_with(
         "test_tool", arguments=args
     )
